@@ -1,0 +1,13 @@
+{
+  "name": "bytequest-shared-tools",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "description": "Runtime dependencies for ByteQuest repository-level maintenance and lifecycle scripts.",
+  "devDependencies": {
+    "@supabase/ssr": "0.12.4",
+    "@supabase/supabase-js": "2.112.2"
+  }
+}

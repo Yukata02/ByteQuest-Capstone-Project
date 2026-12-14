@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Intro",
+    "start": 0.0,
+    "end": 17.58,
+    "narration": "This is ByteQuest, a 2D simulation learning platform for Computer Systems Servicing NC II. Everything in this video is the live production system: the web dashboard for administrators and instructors, and the Android app for learners, all connected to one Supabase backend."
+  },
+  {
+    "title": "Admin: accounts",
+    "start": 17.58,
+    "end": 66.95,
+    "narration": "Part one. The administrator. The administrator signs in to the web dashboard. The overview summarises active learners, instructors, classes and account status across the platform. Here the administrator creates a new learner account. Accounts are real Supabase Auth profiles, and every role or status change is enforced by the database and written to the audit log. Accounts can be searched and opened to manage the role, account status and student ID."
+  },
+  {
+    "title": "Admin: audit log",
+    "start": 66.95,
+    "end": 93.25,
+    "narration": "The audit log lists every high-impact event, such as account changes, grading and releases, with its actor and time. Administrators also manage audited system settings and review platform analytics, then sign out."
+  },
+  {
+    "title": "Instructor: class setup",
+    "start": 93.25,
+    "end": 138.05,
+    "narration": "Part two. The instructor. The instructor signs in to their own teaching workspace. The overview shows active learners, work awaiting review, and each learner's follow-up status. The instructor creates a new class, CSS NC II Demo Class, with its class code. Inside the class, the instructor searches for the learner by name or email, and enrolls them."
+  },
+  {
+    "title": "Instructor: quiz review",
+    "start": 138.05,
+    "end": 169.65,
+    "narration": "Next, a quiz on computer cabling. The instructor previews it exactly as a learner will see it. Every question, including AI drafted ones, must be reviewed and approved by the instructor before the quiz can be published."
+  },
+  {
+    "title": "Live publish",
+    "start": 169.65,
+    "end": 190.15,
+    "narration": "The instructor selects the demo class, sets a deadline and publishes. On the right is the learner's phone. Within seconds, the new quiz and a notification appear, with no refresh."
+  },
+  {
+    "title": "Learner: sign in",
+    "start": 190.15,
+    "end": 233.25,
+    "narration": "Part three. The learner, on the Android app. The learner app opens with a short onboarding. The learner signs in with the account the administrator created."
+  },
+  {
+    "title": "Notifications",
+    "start": 233.25,
+    "end": 259.25,
+    "narration": "The notification centre shows the new quiz. A notification can be marked as read, or as unread again."
+  },
+  {
+    "title": "Quiz",
+    "start": 259.25,
+    "end": 320.25,
+    "narration": "The learner opens the quiz briefing and starts. Answers save automatically: multiple choice, true or false, identification, a scenario question, and a scenario essay. A timer runs for the whole attempt. The learner submits. Because the quiz has an essay, the result shows awaiting instructor evaluation. Nothing is released automatically."
+  },
+  {
+    "title": "Practice mission",
+    "start": 320.25,
+    "end": 404.51,
+    "narration": "In Practice, the learner starts a timed COC practice session and opens Mission One, Identify Computer Parts and Tools. In phase one, each part is inspected in the 2D workspace, and each inspection reveals a technical observation. Phase two is a technical decision. The learner selects a safe work set, classifies the processor, memory and power supply, and matches each tool to its target. Wrong choices get specific technical feedback, never just wrong. Then the learner records an observation, runs the readiness test and reads the measured output. Confirming submits twenty three evidence events, and the backend verifies the work."
+  },
+  {
+    "title": "Progress",
+    "start": 404.51,
+    "end": 427.18,
+    "narration": "Progress, Rewards and Learn update straight away: one mission verified, seventy points, and a first achievement."
+  },
+  {
+    "title": "Evaluation",
+    "start": 427.18,
+    "end": 456.72,
+    "narration": "Back on the dashboard, the instructor opens the Evaluation Center. Quiz essays, technical assessments and homework move through evaluate, finalize and release. The instructor scores the essay against each rubric criterion and writes feedback for the learner."
+  },
+  {
+    "title": "Live release",
+    "start": 456.72,
+    "end": 488.02,
+    "narration": "Finalizing locks the scores. Only when the instructor clicks release can the learner see the result. Watch the phone: the notification arrives in real time."
+  },
+  {
+    "title": "Released result",
+    "start": 488.02,
+    "end": 509.02,
+    "narration": "The learner opens the notification and sees the released score, thirteen out of fourteen, with feedback on every question, the rubric scores, and the instructor's comments."
+  },
+  {
+    "title": "Password recovery",
+    "start": 509.02,
+    "end": 546.19,
+    "narration": "Finally, the learner logs out. Forgot password sends a recovery link by email, and the app confirms without revealing whether the account exists."
+  },
+  {
+    "title": "Analytics and close",
+    "start": 546.19,
+    "end": 578.05,
+    "narration": "Instructors also get live performance analytics, and exportable reports built from the same authoritative data. That is ByteQuest. Administrators govern accounts and audit. Instructors author, publish, evaluate and release. And learners practise in real 2D simulations, with every result coming from the backend, in real time. Thank you for watching."
+  }
+]

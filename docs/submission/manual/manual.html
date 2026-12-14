@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ByteQuest User Manual v1.2.0</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --blue:#0b63f6; --ink:#0f172a; --muted:#475569; --line:#dbe4f3; --soft:#f1f5fb; --orange:#ff8a1f; }
+  * { box-sizing: border-box; }
+  body { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 18pt; color: var(--blue); border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-top: 0; }
+  h3 { font-size: 12.5pt; margin-top: 16px; }
+  p { margin: 0 0 8px; }
+  ol, ul { margin: 0 0 10px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(160deg, #0b63f6 0%, #0846b0 100%); color: #fff; border-radius: 14px; padding: 22mm 18mm; }
+  .cover h1 { font-size: 34pt; margin-bottom: 6px; }
+  .cover .sub { font-size: 14pt; opacity: .92; max-width: 140mm; }
+  .cover .meta { font-size: 10.5pt; opacity: .9; }
+  .cover img.logo { width: 64px; height: 64px; border-radius: 14px; background: #fff; padding: 6px; }
+  .toc li { margin: 4px 0; }
+  .note { background: var(--soft); border-left: 4px solid var(--blue); padding: 8px 12px; border-radius: 6px; margin: 10px 0; }
+  .warn { background: #fff7ed; border-left: 4px solid var(--orange); padding: 8px 12px; border-radius: 6px; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  .shots { display: flex; gap: 10px; margin: 10px 0; align-items: flex-start; }
+  figure { margin: 0; flex: 1; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 4px; }
+  .phone img { max-height: 105mm; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+  .kbd { font-family: Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 9pt; }
+  .role { display: inline-block; font-size: 8.5pt; font-weight: 700; color: #fff; background: var(--blue); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+  .role.i { background: #0f766e; } .role.a { background: #7c3aed; }
+  footer { font-size: 8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div><img class="logo" src="../../../ByteQuest-Landing/images/mark.png" alt=""></div>
+  <div>
+    <h1>ByteQuest</h1>
+    <p class="sub">User Manual — Computer Systems Servicing NC II simulation platform for learners, instructors, and administrators.</p>
+  </div>
+  <div class="meta">
+    Version 1.2.0 (build 3) · December 2026<br>
+    Android app (learners) · Web dashboard https://bytequest-alpha.vercel.app (instructors and administrators)<br>
+    ByteQuest is a training tool. It does not issue TESDA certification and does not imply TESDA endorsement.
+  </div>
+</section>
+
+<section class="page">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Getting started: requirements, installing the app, accounts and roles</li>
+    <li>Account security: email verification, temporary passwords, forgot password</li>
+    <li>Learner guide (Android app)</li>
+    <li>Instructor guide (web dashboard)</li>
+    <li>Administrator guide (web dashboard)</li>
+    <li>Notifications</li>
+    <li>Activity logs</li>
+    <li>Troubleshooting and support</li>
+  </ol>
+
+  <h2 style="margin-top:22px">1. Getting started</h2>
+  <h3>System requirements</h3>
+  <table>
+    <tr><th>Component</th><th>Requirement</th></tr>
+    <tr><td>Learner app</td><td>Android 7.0 (API 24) or newer, about 150 MB free storage, internet connection (Wi-Fi or mobile data).</td></tr>
+    <tr><td>Web dashboard</td><td>Current Chrome, Edge, Firefox or Safari on a laptop or desktop; screen 1280×720 or larger recommended.</td></tr>
+    <tr><td>Email</td><td>A mailbox you can open, for verification, temporary-password, and password-reset emails.</td></tr>
+  </table>
+
+  <h3>Install the Android app</h3>
+  <ol>
+    <li>Open the ByteQuest landing page on your phone and tap <b>Download APK (v1.2.0)</b>.</li>
+    <li>When Android warns about the file, tap <b>Download anyway</b>.</li>
+    <li>Open the downloaded <span class="kbd">ByteQuest-v1.2.0.apk</span>. If asked, allow <b>Install unknown apps</b> for your browser (Settings → Apps → your browser → Install unknown apps).</li>
+    <li>Tap <b>Install</b>, then <b>Open</b>. Updating later: install the newer APK over the old one; your progress is stored online.</li>
+  </ol>
+
+  <h3>Roles</h3>
+  <table>
+    <tr><th>Role</th><th>Uses</th><th>How the account is created</th></tr>
+    <tr><td>Learner</td><td>Android app</td><td>Self sign-up with email verification, or created by an administrator.</td></tr>
+    <tr><td>Instructor</td><td>Web dashboard</td><td>Created by an administrator (temporary password by email).</td></tr>
+    <tr><td>Administrator</td><td>Web dashboard</td><td>Promoted by an existing administrator.</td></tr>
+  </table>
+  <div class="note">Learner accounts cannot sign in to the dashboard, and instructor/administrator accounts cannot sign in to the app. Each sign-in and sign-out is recorded in the activity log.</div>
+</section>
+
+<section class="page">
+  <h2>2. Account security</h2>
+  <h3>Sign up and verify your email <span class="role">Learner</span></h3>
+  <ol>
+    <li>Open the app → <b>Get started</b> → <b>Sign up</b>. Enter your full name, email, and a password, accept the terms, and tap <b>Create account</b>.</li>
+    <li>A message tells you to check your email. Open <b>“Confirm your ByteQuest email”</b> and tap <b>Verify my email</b>.</li>
+    <li>The browser shows <b>Email verified</b>. Return to the app and sign in.</li>
+  </ol>
+  <div class="warn">Sign-in is refused with “Please verify your email address” until the link is opened. The link works once and expires after 1 hour; if it expired, sign up again or ask your instructor.</div>
+
+  <h3>First sign-in with a temporary password <span class="role i">Instructor</span><span class="role">Learner</span></h3>
+  <ol>
+    <li>An administrator creates your account. You receive <b>“Your ByteQuest account and temporary password”</b> with your email and a 14-character temporary password.</li>
+    <li>Sign in with them (instructors at the dashboard, learners in the app).</li>
+    <li>The <b>Set your new password</b> screen opens and cannot be skipped. Enter a new password with at least 12 characters, an uppercase letter, a lowercase letter, and a number; type it again and tap <b>Save new password</b>.</li>
+    <li>You continue to your dashboard. You receive a “Password changed” notification and email.</li>
+  </ol>
+  <div class="warn">A temporary password expires after <b>72 hours</b>. After that, sign-in shows “Your temporary password has expired”: ask an administrator to issue a new one.</div>
+
+  <h3>Forgot password <span class="role">All roles</span></h3>
+  <ol>
+    <li>On the sign-in screen tap <b>Forgot password?</b> and enter your email.</li>
+    <li>Open <b>“Reset your ByteQuest password”</b> and tap <b>Choose a new password</b> within 1 hour.</li>
+    <li>Enter and confirm the new password. All other sessions are signed out; sign in again with the new password.</li>
+  </ol>
+  <h3>Change your password later</h3>
+  <p>App: <b>Settings → Change password</b>. Dashboard: account menu (top right) → <b>Profile and password</b>.</p>
+</section>
+
+<section class="page">
+  <h2>3. Learner guide (Android app)</h2>
+  <div class="shots">
+    <figure class="phone"><img src="../../../ByteQuest-Landing/images/mission.jpg" alt=""><figcaption>Mission workspace: drag parts into the system unit.</figcaption></figure>
+    <figure class="phone"><img src="../../../ByteQuest-Landing/images/practice.jpg" alt=""><figcaption>Network cable lab: arrange RJ45 pins (T568B).</figcaption></figure>
+    <figure class="phone"><img src="../../../ByteQuest-Landing/images/progress.jpg" alt=""><figcaption>Progress across the four COCs.</figcaption></figure>
+  </div>
+  <h3>Home and missions</h3>
+  <ol>
+    <li><b>Home</b> shows your level, XP, streak, and the next assigned activity.</li>
+    <li><b>Courses</b> lists COC1 (install and configure), COC2 (set up networks), COC3 (set up servers) and COC4 (maintain and repair), with five missions each.</li>
+    <li>Open a mission, read the scenario, and tap <b>Start</b>. Work through each phase: inspect, interact, configure, connect, test, interpret, troubleshoot, verify.</li>
+    <li>Wrong actions show the technical reason (for example, why a cable category is unsuitable). Your progress saves automatically; you can leave and resume.</li>
+    <li>Review your evidence and tap <b>Submit</b>.</li>
+  </ol>
+  <h3>Practice vs assessment</h3>
+  <p><b>Practice</b> gives hints and immediate feedback. <b>Assessment</b> hides correct targets; your instructor reviews it and releases the result.</p>
+  <h3>Quizzes and homework</h3>
+  <ol>
+    <li>Assigned work appears on Home and in <b>Notifications</b>. Deadlines are shown in Philippine time.</li>
+    <li>Quizzes may have a time limit; when time or the deadline runs out, the attempt is submitted automatically.</li>
+    <li>Homework accepts a written answer and file uploads. Submit before the deadline; late submissions are marked.</li>
+    <li>Results appear only after your instructor releases them.</li>
+  </ol>
+  <h3>Progress and rewards</h3>
+  <p><b>Progress</b> shows mission completion per COC and released scores. <b>Achievements</b> shows badges. The class leaderboard is opt-in (Settings).</p>
+</section>
+
+<section class="page">
+  <h2>4. Instructor guide (web dashboard)</h2>
+  <div class="shots">
+    <figure><img src="../../../ByteQuest-Landing/images/evaluation-center.jpg" alt=""><figcaption>Evaluation center: review, grade and release.</figcaption></figure>
+    <figure><img src="../../../ByteQuest-Landing/images/analytics.jpg" alt=""><figcaption>Performance analytics.</figcaption></figure>
+  </div>
+  <h3>Sign in</h3>
+  <p>Go to <b>https://bytequest-alpha.vercel.app</b>, enter your email and password. Press <span class="kbd">Ctrl K</span> anywhere to search pages.</p>
+  <h3>Classes and learners</h3>
+  <ol>
+    <li><b>Classes → Create class</b>. Open the class to enrol learners by email, or <b>Import roster</b> from the CSV template (learners who sign up later join automatically).</li>
+    <li><b>Learners</b> shows each learner's progress, status, and student ID.</li>
+  </ol>
+  <h3>Assign work</h3>
+  <ol>
+    <li><b>Assignments and modules</b>: assign a mission to a class in practice or assessment mode.</li>
+    <li><b>Quizzes</b>: write questions or use <b>AI draft</b> from a resource, review, publish, then assign with an open time, deadline, and optional time limit.</li>
+    <li><b>Class → Homework</b>: write instructions, criteria, and a deadline; publish. Learners are notified instantly.</li>
+  </ol>
+  <h3>Review and release</h3>
+  <ol>
+    <li><b>Reviews and results / Evaluations</b> lists submitted missions, quizzes needing manual scoring, and homework.</li>
+    <li>Score each criterion, add feedback, <b>Finalize</b>, then <b>Release</b>. Nothing is released automatically.</li>
+  </ol>
+  <h3>Analytics and reports</h3>
+  <p><b>Analytics</b> filters by class, COC, period, and learner. <b>Reports</b> exports released results and performance to CSV.</p>
+</section>
+
+<section class="page">
+  <h2>5. Administrator guide</h2>
+  <h3>Create an account</h3>
+  <ol>
+    <li><b>Users → Create account</b>. Enter full name, email, and role (Instructor or Learner), then <b>Create account</b>.</li>
+    <li>ByteQuest generates a secure temporary password and <b>emails it</b> to the user. It expires in 72 hours and must be changed at first sign-in.</li>
+    <li>If email delivery is not configured, the password is <b>shown once</b>: copy it and give it to the user privately.</li>
+  </ol>
+  <h3>Manage an account</h3>
+  <ul>
+    <li><b>Issue temporary password</b>: replaces the current password, emails a new one, and forces a change.</li>
+    <li><b>Save role</b> / <b>Save status</b>: change role or deactivate/restore, with a required reason.</li>
+    <li><b>Permanently remove</b>: only for deactivated accounts with no academic history.</li>
+  </ul>
+  <h3>System</h3>
+  <p><b>TESDA sources</b>, <b>Resource governance</b>, <b>Settings</b>, <b>System incidents</b>, <b>System analytics</b>, and <b>System reports</b> are available from the sidebar. All changes are audited.</p>
+
+  <h2 style="margin-top:20px">6. Notifications</h2>
+  <table>
+    <tr><th>Who</th><th>Gets notified when</th></tr>
+    <tr><td>Learner</td><td>A quiz, mission, or homework is assigned; a deadline changes or a quiz is reopened; work is graded; an activity is due within 24 hours; the password is changed.</td></tr>
+    <tr><td>Instructor</td><td>A learner submits homework or a quiz, a quiz is auto-submitted, or a learner joins a class from the roster.</td></tr>
+    <tr><td>Administrator</td><td>Another administrator creates, deactivates, restores, or changes the role of an account, or issues a temporary password.</td></tr>
+  </table>
+  <p><b>App:</b> bell on Home → Notifications. Filter <i>All / Unread</i>, tap <b>Mark as read</b>, <b>Mark as unread</b>, or <b>Mark all read</b>; <b>Open</b> goes to the activity.<br>
+  <b>Dashboard:</b> bell in the top bar. The red badge counts unread items and updates live without refreshing. Click the dot to toggle read/unread, click an item to open it, or use <b>Mark all read</b>.</p>
+</section>
+
+<section class="page">
+  <h2>7. Activity logs <span class="role a">Administrator</span></h2>
+  <p>Open <b>Security → Audit logs</b> (<span class="kbd">/logs</span>). Every entry shows the action, outcome (success, denied, failed), target, reason, the person and role who did it, and the time (Philippine time).</p>
+  <ol>
+    <li><b>Search</b> by action, a person's name or email, or reason text.</li>
+    <li><b>Category</b>: sign-in/sign-out and passwords, accounts and roles, classes and rosters, quizzes, homework, missions and evaluations, curriculum and resources.</li>
+    <li><b>Role</b>, <b>Outcome</b>, and <b>From / To</b> dates narrow the list. Click <b>Apply</b>; <b>Clear</b> resets.</li>
+    <li>Use <b>Newer / Older</b> to page through results (50 per page).</li>
+  </ol>
+  <table>
+    <tr><th>Recorded action</th><th>Meaning</th></tr>
+    <tr><td>auth.login / auth.logout</td><td>Sign-in or sign-out from the app or dashboard</td></tr>
+    <tr><td>auth.email_verified</td><td>A new learner opened the verification link</td></tr>
+    <tr><td>auth.password_changed</td><td>A temporary password was replaced</td></tr>
+    <tr><td>account.created / account.temp_password_issued</td><td>Administrator provisioning</td></tr>
+    <tr><td>account.role_changed / deactivated / restored</td><td>Access changes</td></tr>
+    <tr><td>homework.* / quiz_attempt.* / attempt.*</td><td>Learning workflow events</td></tr>
+  </table>
+
+  <h2 style="margin-top:20px">8. Troubleshooting</h2>
+  <table>
+    <tr><th>Problem</th><th>What to do</th></tr>
+    <tr><td>“Please verify your email address”</td><td>Open the confirmation email (check Spam). The link expires after 1 hour.</td></tr>
+    <tr><td>“Your temporary password has expired”</td><td>Ask an administrator to <b>Issue temporary password</b>.</td></tr>
+    <tr><td>Reset email not received</td><td>Wait one minute, check Spam, and request again; requests are rate-limited.</td></tr>
+    <tr><td>“Update required” in the app</td><td>Download and install the latest APK from the landing page.</td></tr>
+    <tr><td>Learner cannot sign in to the dashboard</td><td>Expected: learners use the Android app.</td></tr>
+    <tr><td>Notifications do not appear</td><td>Check the internet connection, then pull to refresh (app) or reload (dashboard).</td></tr>
+  </table>
+  <p>Contact your instructor first; instructors contact the ByteQuest administrator.</p>
+  <footer>ByteQuest v1.2.0 · User Manual · ByteQuest does not issue TESDA certification or imply TESDA endorsement.</footer>
+</section>
+</body>
+</html>

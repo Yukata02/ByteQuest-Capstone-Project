@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:06.198
+Meet ByteQuest: a gamified training app for Computer Systems Servicing NC II.
+
+00:00:06.398 --> 00:00:13.637
+Learners practice real technical tasks in a 2D workspace. Instructors review the evidence and release the results.
+
+00:00:14.987 --> 00:00:18.975
+ByteQuest has twenty missions across four competency tracks.
+
+00:00:19.175 --> 00:00:27.959
+Here, a learner installs internal components. They seat the processor, mount the cooler, and fit memory in the slots the board manual specifies.
+
+00:00:29.309 --> 00:00:35.712
+In COC 2, learners terminate a network cable. They drag each conductor into its pin channel.
+
+00:00:35.912 --> 00:00:41.653
+After crimping, ByteQuest checks the wire order against the T568B standard.
+
+00:00:43.003 --> 00:00:48.037
+Missions don't stop at assembly. Learners run a test and read the measured output.
+
+00:00:48.237 --> 00:00:57.101
+If the drive has no power or no data cable, the readout says so. The learner interprets the fault, repairs it, and runs the test again.
+
+00:00:58.451 --> 00:01:03.670
+On the web dashboard, instructors evaluate, finalize, and release every result.
+
+00:01:03.870 --> 00:01:07.627
+Nothing reaches a learner before an instructor releases it.
+
+00:01:08.977 --> 00:01:15.299
+Instructors also build quizzes, review each question, and preview the quiz the way a learner will see it.
+
+00:01:16.649 --> 00:01:24.724
+Analytics show learner progress, assessment results, and quiz scores for each class, with live updates and CSV export.
+
+00:01:26.074 --> 00:01:32.570
+When a result is released, it appears on the learner's progress screen, with feedback for each criterion.
+
+00:01:32.770 --> 00:01:36.840
+Verified work earns points, levels, and achievements.
+
+00:01:38.190 --> 00:01:43.258
+ByteQuest. Inspect, diagnose, and verify, one mission at a time.
+

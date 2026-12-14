@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Intro",
+    "start": 0.0,
+    "end": 14.29,
+    "narration": "Meet ByteQuest: a gamified training app for Computer Systems Servicing NC II. Learners practice real technical tasks in a 2D workspace. Instructors review the evidence and release the results."
+  },
+  {
+    "title": "Hands-on missions",
+    "start": 14.29,
+    "end": 28.61,
+    "narration": "ByteQuest has twenty missions across four competency tracks. Here, a learner installs internal components. They seat the processor, mount the cooler, and fit memory in the slots the board manual specifies."
+  },
+  {
+    "title": "Network cables",
+    "start": 28.61,
+    "end": 42.3,
+    "narration": "In COC 2, learners terminate a network cable. They drag each conductor into its pin channel. After crimping, ByteQuest checks the wire order against the T568B standard."
+  },
+  {
+    "title": "Test & troubleshoot",
+    "start": 42.3,
+    "end": 57.75,
+    "narration": "Missions don't stop at assembly. Learners run a test and read the measured output. If the drive has no power or no data cable, the readout says so. The learner interprets the fault, repairs it, and runs the test again."
+  },
+  {
+    "title": "Instructor review",
+    "start": 57.75,
+    "end": 75.95,
+    "narration": "On the web dashboard, instructors evaluate, finalize, and release every result. Nothing reaches a learner before an instructor releases it. Instructors also build quizzes, review each question, and preview the quiz the way a learner will see it."
+  },
+  {
+    "title": "Analytics",
+    "start": 75.95,
+    "end": 85.37,
+    "narration": "Analytics show learner progress, assessment results, and quiz scores for each class, with live updates and CSV export."
+  },
+  {
+    "title": "Progress & rewards",
+    "start": 85.37,
+    "end": 97.49,
+    "narration": "When a result is released, it appears on the learner's progress screen, with feedback for each criterion. Verified work earns points, levels, and achievements."
+  },
+  {
+    "title": "Wrap-up",
+    "start": 97.49,
+    "end": 103.91,
+    "narration": "ByteQuest. Inspect, diagnose, and verify, one mission at a time."
+  }
+]

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteQuest | Computer Systems Servicing training</title>
+<meta name="claude:search" content="Landing page for ByteQuest, a gamified Computer Systems Servicing NC II training app: hands-on 2D missions on Android and an instructor dashboard that releases results. Visitors browse the four competencies and their 20 missions, compare practice and assessment modes, and watch a narrated demo video with a chapter timeline. Bright electric-blue product site with a parts-tray hero of real computer components and a friendly PC mascot.">
+<meta name="description" content="ByteQuest: learn Computer Systems Servicing NC II by doing it. 20 hands-on missions in a 2D workspace, with results your instructor reviews and releases.">
+<meta name="theme-color" content="#0b63f6">
+<link rel="icon" href="images/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f8fd;--card:#fff;--ink:#0f172a;--muted:#52627c;--line:#e2e8f0;
+  --blue:#0b63f6;--blue-d:#0849b8;--sky:#dbeafe;--mist:#eaf1fe;--orange:#ff8a1f;--green:#16a34a;
+  --r:22px;--shadow:0 1px 2px #0f172a0d,0 12px 32px -12px #0f172a26;
+  --ease:cubic-bezier(.2,.8,.2,1)
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h3{font-size:21px;font-weight:700;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+.kicker{color:var(--blue);font-weight:700;font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.kicker img{width:28px;height:28px;object-fit:contain}
+.sub{color:var(--muted);font-size:18px;max-width:58ch;margin-top:16px}
+.head{margin-bottom:44px}
+.head.center{text-align:center;display:grid;justify-items:center}
+section{padding:100px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:0;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.white{background:#fff;color:var(--blue);box-shadow:0 8px 24px #0849b855}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #fff}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 8px 24px #0b63f640}
+.btn.blue:hover{background:var(--blue-d)}
+.btn.line{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand img{width:38px;height:32px;object-fit:contain}
+nav{display:flex;align-items:center;gap:2px}
+nav a{color:var(--muted);font-weight:600;font-size:15px;text-decoration:none;padding:9px 12px;border-radius:10px}
+nav a:hover{color:var(--ink);background:var(--mist)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px;margin-left:8px;color:#fff}
+nav .btn:hover{background:var(--blue-d);color:#fff}
+.menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 15px inherit;font-family:inherit;color:var(--ink)}
+@media(max-width:920px){
+  .menu{display:inline-flex}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px 18px}
+  nav[data-open=true]{display:flex}
+  nav a{padding:12px}
+  nav .btn{margin:8px 0 0;justify-content:center}
+}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:64px 0 0;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,6vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.035em}
+.hero .lede{font-size:19px;color:#dbe8ff;max-width:46ch;margin:22px 0 30px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin:40px 0 64px;padding:0;list-style:none}
+.facts b{display:block;font-size:34px;font-weight:800;line-height:1}
+.facts span{color:#cfe0ff;font-size:14px;font-weight:600}
+@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr)}.facts{margin-bottom:24px}}
+
+/* parts tray */
+.bench{position:relative;padding:30px 0 0;align-self:end;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:end}
+.tray{position:relative;background:#0b2a6b;border-radius:28px 28px 0 0;padding:26px 26px 96px;box-shadow:inset 0 2px 0 #ffffff1f;background-image:radial-gradient(#ffffff1c 1.5px,transparent 1.5px);background-size:18px 18px}
+.tray-label{display:flex;justify-content:space-between;color:#9fc0ff;font-weight:700;font-size:13px;margin-bottom:16px}
+.tray-label b{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.slot{position:relative;aspect-ratio:1.15;border-radius:18px;background:#0e3480;border:2px dashed #3a64b8;display:grid;place-items:center;padding:14px}
+.slot img{max-height:100%;width:auto;filter:drop-shadow(0 10px 12px #00000059);transition:transform .25s var(--ease);animation:drop .7s var(--ease) both;animation-delay:calc(var(--i)*.09s + .2s)}
+.slot:hover img{transform:translateY(-6px) rotate(-3deg)}
+.slot span{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:700;color:#cfe0ff;background:#0b2a6bcc;padding:2px 8px;border-radius:6px}
+.slot.done{border-style:solid;border-color:#4ade80}
+.slot.done::after{content:"";position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tray{grid-column:2;grid-row:1}.hero-phone{grid-column:1;grid-row:1}
+@media(max-width:560px){.tray{grid-column:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-28px) scale(.9)}}
+.hero-phone{position:relative;z-index:2;width:calc(100% + 36px);margin:0 -36px -70px 0;border:7px solid #0b0f19;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 24px 50px #00000066;transform:rotate(-5deg)}
+.hero-mascot{position:absolute;right:-8px;bottom:-4px;width:112px;z-index:2;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.toast{position:absolute;z-index:3;right:120px;top:4px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;max-width:270px}
+.toast i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+@media(max-width:560px){.bench{grid-template-columns:minmax(0,1fr)}.hero-phone{display:none}.tray{padding:18px 18px 96px}.slots{gap:10px}.toast{right:8px;top:0}.hero-mascot{width:96px}}
+
+/* COC tabs */
+.cocs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.coc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.coc:hover{transform:translateY(-2px);border-color:#b6cdf8}
+.coc img{grid-row:span 2;width:64px;height:58px;object-fit:contain}
+.coc b{font-size:13px;color:var(--blue)}
+.coc span{font-weight:700;font-size:15px;line-height:1.3}
+.coc[aria-selected=true]{border-color:var(--blue);background:var(--mist)}
+.coc-panel{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:40px}
+.coc-panel h3{font-size:28px}
+.coc-panel .desc{color:var(--muted);margin:10px 0 24px}
+.missions{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:m}
+.missions li{counter-increment:m;display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--bg);font-weight:600}
+.missions li::before{content:counter(m);flex:none;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.coc-visual{display:grid;place-items:center;min-height:360px;background:var(--mist);border-radius:18px;padding:24px}
+.coc-visual .phone{width:min(220px,100%)}
+.coc-visual img.obj{width:min(260px,90%)}
+@media(max-width:600px){.cocs{grid-template-columns:minmax(0,1fr)}}@media(max-width:900px){.cocs{grid-template-columns:repeat(2,minmax(0,1fr))}.coc-panel{grid-template-columns:minmax(0,1fr);padding:24px}}
+@media(max-width:600px){.cocs{grid-template-columns:minmax(0,1fr)}}
+
+.phone{border:8px solid #0b0f19;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -10px #0f172a59}
+
+/* modes */
+.modes-band{background:var(--card);border-block:1px solid var(--line)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mode{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:center;padding:30px;border-radius:var(--r);background:var(--bg);border:1px solid var(--line)}
+.mode.assess{background:#0f172a;color:#e2e8f0;border-color:#0f172a}
+.mode.assess h3{color:#fff}
+.badge{display:inline-flex;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--sky);color:var(--blue-d);margin-bottom:12px}
+.mode.assess .badge{background:var(--orange);color:#1a0e00}
+.ticks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:6px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.mode.assess .ticks li::before{background-color:var(--orange)}
+.loopline{margin-top:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.loopline span{font-size:14px;font-weight:700;padding:7px 14px;border-radius:10px;background:var(--mist);color:var(--blue-d)}
+.loopline span:nth-child(odd){background:var(--sky)}
+@media(max-width:980px){.modes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mode{grid-template-columns:minmax(0,1fr)}.mode .phone{width:180px}}
+
+/* release loop */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.step{position:relative;background:var(--card);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.step .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sky);color:var(--blue-d);font-weight:800;margin-bottom:14px}
+.step:last-child .n{background:var(--green);color:#fff}
+.step p{color:var(--muted);margin-top:6px;font-size:16px}
+.step:not(:last-child)::after{content:"";position:absolute;right:-16px;top:38px;width:14px;height:14px;border-top:3px solid var(--blue);border-right:3px solid var(--blue);transform:rotate(45deg);z-index:1}
+.duo{position:relative;padding-right:150px}
+.browser{border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid var(--line)}
+.browser .top{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#eef2f7;border-bottom:1px solid var(--line)}
+.browser .top i{width:11px;height:11px;border-radius:50%;background:#cbd5e1}
+.browser .top span{margin-left:12px;font-size:13px;color:var(--muted);font-weight:600}
+.duo .phone{position:absolute;right:0;bottom:-30px;width:240px}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.step:not(:last-child)::after{right:auto;left:40px;top:auto;bottom:-12px;transform:rotate(135deg)}.duo{padding-right:0;padding-bottom:40px}.duo .phone{position:relative;width:200px;margin:-80px 0 0 auto;right:auto;bottom:auto}}
+
+/* demo */
+.demo{background:var(--mist)}
+.screen{border-radius:24px;overflow:hidden;background:#000;box-shadow:0 30px 60px -20px #0f172a66;border:6px solid #fff}
+.screen video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.timeline{display:flex;gap:4px;margin-top:16px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.seg{position:relative;flex:var(--len) 0 0;min-width:120px;scroll-snap-align:start;text-align:left;font:inherit;background:#fff;border:0;border-radius:12px;padding:12px 12px 16px;cursor:pointer;color:var(--muted);overflow:hidden}
+.seg b{display:block;font-size:12px;color:var(--blue)}
+.seg span{font-size:14px;font-weight:700;color:var(--ink);line-height:1.3;display:block}
+.seg::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--f,0)*100%);background:var(--blue)}
+.seg[aria-current=true]{background:var(--blue)}
+.seg[aria-current=true] b,.seg[aria-current=true] span{color:#fff}
+.seg[aria-current=true]::after{background:var(--orange)}
+.now{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.now h3{display:flex;gap:10px;align-items:center}
+.now h3 small{font-size:13px;font-weight:700;color:#fff;background:var(--orange);padding:3px 9px;border-radius:8px}
+.now p{color:var(--muted);margin-top:10px}
+.dl{display:grid;gap:8px;margin-top:12px}
+.dl a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:0 16px;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none;font-size:15px}
+.dl a:hover{background:var(--sky);color:var(--blue-d)}
+.dl a span{font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:860px){.now{grid-template-columns:minmax(0,1fr)}}
+
+/* class tools */
+.tools{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.tool{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;display:grid;gap:18px;align-content:start;overflow:hidden}
+.tool p{color:var(--muted)}
+.tool.rewards{background:#0f172a;color:#cbd5e1;grid-template-columns:minmax(0,1fr) 170px;align-items:center}
+.tool.rewards h3{color:#fff}
+.lvl{margin-top:16px;background:#1e293b;border-radius:14px;padding:14px}
+.lvl .row{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:#fff;font-size:15px}.lvl .row span:last-child{white-space:nowrap}.tool.rewards p{color:#cbd5e1}
+.lvl .bar{height:8px;border-radius:4px;background:#334155;margin-top:10px;overflow:hidden}
+.lvl .bar i{display:block;height:100%;width:42%;background:var(--orange)}
+@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tool.rewards{grid-template-columns:minmax(0,1fr)}.tool.rewards .phone{width:170px}}
+
+/* start */
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.go{border-radius:28px;padding:36px;display:grid;gap:16px;align-content:start;position:relative;overflow:hidden}
+.go.learn{background:var(--blue);color:#dbe8ff}
+.go.learn h3{color:#fff}
+.go.teach{background:var(--card);box-shadow:var(--shadow)}
+.go.teach p{color:var(--muted)}
+.go h3{font-size:30px}
+.go .who{font-size:14px;font-weight:800}
+.go.learn .who{color:#ffd2a6}.go.teach .who{color:var(--orange)}
+.go ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.go .art{position:absolute;right:-20px;bottom:-20px;width:170px;opacity:.95;pointer-events:none}
+.go .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;position:relative}
+.go ul,.go p{max-width:calc(100% - 130px)}.go .art{width:150px}
+@media(max-width:860px){.start{grid-template-columns:minmax(0,1fr)}.go .art{display:none}.go ul,.go p{max-width:none}}
+@media(max-width:480px){.go{padding:26px}}
+
+/* install */
+.install{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:34px}
+.install h3{font-size:26px;margin:0 0 8px}
+.install .ver{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;color:var(--blue);background:#e8f0ff;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.install dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 18px;font-size:15px}
+.install dt{color:var(--muted);font-weight:600}.install dd{margin:0}
+.install ol{margin:0;padding-left:22px;display:grid;gap:10px;font-size:16px}
+.install ol b{color:var(--ink)}
+.install .acts{display:flex;flex-wrap:wrap;gap:10px}
+.install .btn.ghost{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px #c9dafc}
+@media(max-width:860px){.install{grid-template-columns:minmax(0,1fr);padding:26px}}
+.f-meta{margin-top:14px;font-size:14px;display:grid;gap:4px}
+.f-meta a{color:#cbd5e1}
+.f-meta:empty{display:none}
+
+/* footer */
+footer{background:#0f172a;color:#94a3b8;padding:56px 0 40px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+footer .brand{color:#fff;margin:0 0 12px}
+footer p{max-width:60ch;font-size:15px}
+.f-links{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:flex-end}
+.f-links a{color:#cbd5e1;text-decoration:none;font-weight:600;font-size:15px}
+.f-links a:hover{color:#fff}
+.team{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;padding:0;list-style:none}
+.team:empty{display:none}
+.team li{display:flex;gap:10px;align-items:center;background:#1e293b;border-radius:12px;padding:8px 14px 8px 8px;color:#e2e8f0;font-size:14px}
+.team li i{width:34px;height:34px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;overflow:hidden}
+.team li i img{width:100%;height:100%;object-fit:cover}
+.team li small{display:block;color:#94a3b8}
+.legal{border-top:1px solid #1e293b;margin-top:36px;padding-top:20px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.f-grid{grid-template-columns:minmax(0,1fr)}.f-links{justify-content:flex-start}}
+
+/* reveal */
+[data-in]{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+[data-in].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}[data-in]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="#top"><img src="images/mark.png" alt="" width="38" height="32">ByteQuest</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="nav" data-open="false" aria-label="Main">
+      <a href="#competencies">Missions</a>
+      <a href="#modes">Practice & assess</a>
+      <a href="#results">Results</a>
+      <a href="#demo">Demo</a>
+      <a href="#start">Get started</a>
+      <a href="#install">Install</a>
+      <a class="btn blue" data-dash href="https://bytequest-alpha.vercel.app/" target="_blank" rel="noopener">Open dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Learn computer servicing by doing it.</h1>
+      <p class="lede">ByteQuest turns Computer Systems Servicing NC II into hands-on missions on a phone. Seat the CPU, crimp the cable, find the fault, and get a result your instructor signs off.</p>
+      <div class="actions">
+        <a class="btn white" href="#demo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Watch the 10-minute demo</a>
+        <a class="btn ghost" href="#start">Get started</a>
+      </div>
+      <ul class="facts">
+        <li><b>20</b><span>hands-on missions</span></li>
+        <li><b>4</b><span>NC II competencies</span></li>
+        <li><b>3</b><span>roles: learner, instructor, admin</span></li>
+      </ul>
+    </div>
+    <div class="bench" aria-label="A parts tray with a CPU, memory, graphics card, SSD, fan and RJ45 connector, next to the ByteQuest app and its mascot">
+      <div class="toast" aria-hidden="true"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M20 6 9 17l-5-5"/></svg></i><span id="toast">Memory seated in DIMM_A2 and DIMM_B2</span></div>
+      <div class="tray">
+        <div class="tray-label"><span>Parts tray · COC 1 assembly</span><b id="tray-count">3 of 6 installed</b></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <img class="hero-phone" src="images/mission.jpg" alt="" width="640" height="1422">
+      <img class="hero-mascot" src="images/mascot.webp" alt="" width="360" height="360">
+    </div>
+  </div>
+</div>
+
+<!-- COMPETENCIES -->
+<section id="competencies">
+  <div class="wrap">
+    <div class="head" data-in>
+      <p class="kicker">The full NC II path</p>
+      <h2>Four competencies, five missions each.</h2>
+      <p class="sub">Every mission is a technical job with three to six phases: inspect, connect, configure, test, then verify. Pick a competency to see its missions.</p>
+    </div>
+    <div class="cocs" role="tablist" aria-label="Competencies" id="coc-tabs"></div>
+    <div class="coc-panel" id="coc-panel" role="tabpanel" data-in>
+      <div>
+        <h3 id="coc-title"></h3>
+        <p class="desc" id="coc-desc"></p>
+        <ol class="missions" id="coc-missions"></ol>
+      </div>
+      <div class="coc-visual" id="coc-visual"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODES -->
+<section id="modes" class="modes-band">
+  <div class="wrap">
+    <div class="head center" data-in>
+      <p class="kicker">Two ways to run a mission</p>
+      <h2>Practise with help. Prove it without.</h2>
+      <p class="sub">The same mission runs in two modes, so learners build the skill first and show it after.</p>
+    </div>
+    <div class="modes">
+      <article class="mode" data-in>
+        <img class="phone" src="images/practice.jpg" alt="Practice mode: an RJ45 termination bench with a hint telling the learner what to do next" width="540" height="1200" loading="lazy">
+        <div>
+          <span class="badge">Practice</span>
+          <h3>Hints, guides and second chances.</h3>
+          <ul class="ticks">
+            <li>Step-by-step hints and a "show me where" guide</li>
+            <li>A specific technical reason for every mistake, never a bare "Wrong"</li>
+            <li>Retry any phase until it clicks</li>
+          </ul>
+        </div>
+      </article>
+      <article class="mode assess" data-in>
+        <img class="phone" src="images/assessment.jpg" alt="Assessment mode: an open case with power and data cables routed, a timer and an evidence counter" width="640" height="1422" loading="lazy">
+        <div>
+          <span class="badge">Assessment</span>
+          <h3>No hints. Just the bench and the clock.</h3>
+          <ul class="ticks">
+            <li>Hints hidden and a timer running, as on the real assessment</li>
+            <li>Every action saved as evidence</li>
+            <li>Submitted to your instructor for review</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="loopline" aria-label="Mission loop" data-in>
+      <span>Inspect</span><span>Interact</span><span>Diagnose</span><span>Configure</span><span>Connect</span><span>Test</span><span>Interpret</span><span>Troubleshoot</span><span>Verify</span><span>Submit</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <div class="head" data-in>
+      <p class="kicker">From submit to result</p>
+      <h2>An instructor reviews every result before you see it.</h2>
+      <p class="sub">Assessments, quiz essays and homework all follow the same path, and the result reaches the learner's phone the moment it is released.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-in><span class="n">1</span><h3>Learner submits</h3><p>The assessment ends with a review of the evidence, then one tap to submit.</p></div>
+      <div class="step" data-in><span class="n">2</span><h3>Instructor evaluates</h3><p>Each criterion is checked in the Evaluation Center, then the result is finalized.</p></div>
+      <div class="step" data-in><span class="n">3</span><h3>Result released</h3><p>It appears on the learner's Progress screen in real time, with feedback.</p></div>
+    </div>
+    <div class="duo" data-in>
+      <div class="browser">
+        <div class="top" aria-hidden="true"><i></i><i></i><i></i><span>ByteQuest dashboard · Evaluation Center</span></div>
+        <img src="images/evaluation-center.jpg" alt="Evaluation Center with evaluate, finalize, release and released stages, and four released results" width="900" height="560" loading="lazy">
+      </div>
+      <img class="phone" src="images/progress.jpg" alt="Learner progress screen showing a released result: competent, 11 of 11 criteria satisfied" width="640" height="1422" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="demo">
+  <div class="wrap">
+    <div class="head center" data-in>
+      <p class="kicker"><img src="images/mark.png" alt="" width="28" height="23">The demo</p>
+      <h2>See ByteQuest live, end to end.</h2>
+      <p class="sub">A narrated 9-minute walkthrough on the live system: administrator, instructor and learner, with real-time notifications. Tap a chapter on the timeline to jump straight to it.</p>
+    </div>
+    <div class="screen" data-in>
+      <video id="video" controls playsinline preload="metadata" poster="resources/poster.jpg" aria-label="ByteQuest demonstration video">
+        <source src="resources/bytequest-demo.mp4" type="video/mp4">
+        <track kind="captions" src="resources/bytequest-demo.en.vtt" srclang="en" label="English" default>
+        <track kind="chapters" src="resources/bytequest-demo.chapters.vtt" srclang="en">
+        Your browser cannot play this video. Use the download link below.
+      </video>
+    </div>
+    <div class="timeline" id="timeline" role="group" aria-label="Chapters"></div>
+    <div class="now">
+      <div class="card" aria-live="polite">
+        <h3><small id="ch-num">1/8</small><span id="ch-title">Intro</span></h3>
+        <p id="ch-text">Loading the narration…</p>
+      </div>
+      <div class="card">
+        <h3>Take it with you</h3>
+        <div class="dl">
+          <a href="resources/bytequest-demo.mp4" download="ByteQuest-Demo.mp4">Download the video <span>MP4 · 31 MB</span></a>
+          <a href="resources/transcript.md" target="_blank" rel="noopener">Full narration <span>Text</span></a>
+          <a href="resources/bytequest-demo.en.vtt" download="ByteQuest-Demo.en.vtt">Captions <span>VTT</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASS TOOLS -->
+<section id="class">
+  <div class="wrap">
+    <div class="head" data-in>
+      <p class="kicker">For the whole class</p>
+      <h2>Numbers for instructors. Levels for learners.</h2>
+    </div>
+    <div class="tools">
+      <article class="tool" data-in>
+        <div>
+          <h3>Live class analytics</h3>
+          <p>Progress, competency, quiz scores and assessment results for each class, updating live. Filter by COC, module, mission or learner, and export to CSV.</p>
+        </div>
+        <div class="browser">
+          <div class="top" aria-hidden="true"><i></i><i></i><i></i><span>ByteQuest dashboard · Analytics</span></div>
+          <img src="images/analytics.jpg" alt="Performance analytics with filters, live updates and summary cards for learners, assessment results and quiz scores" width="900" height="593" loading="lazy">
+        </div>
+      </article>
+      <article class="tool rewards" data-in>
+        <div>
+          <h3>Points, levels and achievements</h3>
+          <p>Verified work earns points and badges such as First Verified Mission and Assembly Ready.</p>
+          <div class="lvl"><p class="row"><span>Level 2 · Apprentice</span><span>125 pts</span></p><div class="bar"><i></i></div></div>
+        </div>
+        <img class="phone" src="images/rewards.jpg" alt="Rewards screen: 125 points, level 2 Apprentice, 3 of 12 achievements earned" width="640" height="1422" loading="lazy">
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section id="start" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head center" data-in>
+      <p class="kicker">Get started</p>
+      <h2>Pick your side of the bench.</h2>
+    </div>
+    <div class="start">
+      <article class="go learn" data-in>
+        <span class="who">Learners</span>
+        <h3>The ByteQuest app</h3>
+        <p>Practise and take assessments on an Android phone or tablet, in portrait or landscape.</p>
+        <ul>
+          <li>Sign up and join your instructor's class</li>
+          <li>Progress saves online and resumes where you left off</li>
+          <li>Needs an internet connection</li>
+        </ul>
+        <div class="acts" id="learn-acts"><a class="btn white" href="#demo">See a mission in the demo</a></div>
+        <img class="art" src="images/part-rj45.webp" alt="" width="360" height="270" loading="lazy">
+      </article>
+      <article class="go teach" data-in>
+        <span class="who">Instructors and admins</span>
+        <h3>The web dashboard</h3>
+        <p>Manage classes, build quizzes, review evidence and release results, all in the browser.</p>
+        <ul>
+          <li>A current Chrome, Edge, Firefox or Safari</li>
+          <li>Nothing to install</li>
+          <li>Roles for instructors and admins</li>
+        </ul>
+        <div class="acts"><a class="btn blue" data-dash href="https://bytequest-alpha.vercel.app/" target="_blank" rel="noopener">Open the dashboard
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <img class="art" src="images/server.webp" alt="" width="360" height="360" loading="lazy">
+      </article>
+    </div>
+    <div class="install" id="install" data-in>
+      <div>
+        <span class="ver" id="app-version">Version 1.2.0</span>
+        <h3>Install the Android app</h3>
+        <p>Download the APK straight to your phone. Your progress lives online, so updating never loses your work.</p>
+        <dl>
+          <dt>Requires</dt><dd>Android 7.0 or newer, internet connection</dd>
+          <dt>File</dt><dd><span id="apk-name">ByteQuest-v1.2.0.apk</span> · 74 MB</dd>
+          <dt>Released</dt><dd id="apk-date">December 2026</dd>
+        </dl>
+        <div class="acts">
+          <a class="btn blue" id="apk-btn" href="downloads/ByteQuest-v1.2.0.apk" download>Download APK
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg></a>
+          <a class="btn ghost" id="manual-btn" href="downloads/ByteQuest_User_Manual.pdf" target="_blank" rel="noopener">User manual (PDF)</a>
+        </div>
+      </div>
+      <ol>
+        <li>On your phone, tap <b>Download APK</b>. If Chrome warns about the file, tap <b>Download anyway</b>.</li>
+        <li>Open the downloaded file. When asked, allow <b>Install unknown apps</b> for your browser, then go back.</li>
+        <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+        <li>Tap <b>Sign up</b>, then open the verification email and tap <b>Verify my email</b>. Got an account from your administrator? Sign in with the temporary password from your email and choose a new one.</li>
+        <li>Updating: install the newer APK over the old one. No need to uninstall.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#top"><img src="images/mark.png" alt="" width="38" height="32">ByteQuest</a>
+        <p>A capstone project: a gamified, simulation-based trainer for Computer Systems Servicing NC II, with a Flutter learner app, a Next.js dashboard and one shared Supabase backend.</p>
+        <ul class="team" id="team"></ul>
+        <div class="f-meta" id="f-meta"></div>
+      </div>
+      <div class="f-links">
+        <a href="#competencies">Missions</a>
+        <a href="#demo">Demo</a>
+        <a href="#start">Get started</a>
+        <a href="#install">Install</a>
+        <a href="downloads/ByteQuest_User_Manual.pdf" target="_blank" rel="noopener">User manual</a>
+        <a data-dash href="https://bytequest-alpha.vercel.app/" target="_blank" rel="noopener">Dashboard</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> ByteQuest</span>
+      <span>Supports practice for the TESDA CSS NC II competencies. ByteQuest does not issue TESDA certification or imply TESDA endorsement. Screens show sample class and learner names.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // ---- Edit these to update the page ----
+  const CONFIG = {
+    dashboard: "https://bytequest-alpha.vercel.app/",
+    version: "1.2.0",
+    released: "December 2026",
+    apk: "https://github.com/Yukata02/bytequest-landing/releases/download/v1.2.0/ByteQuest_v1.2.0.apk",
+    manual: "downloads/ByteQuest_User_Manual.pdf",
+    institution: "Institute of Computing, Davao del Norte State College",
+    group: "BSIT 4D Capstone Project",
+    contact: "",      // e.g. "bytequest.team@example.edu"
+    team: [
+      { name: "Ivan Manguilimotan", role: "BSIT 4D" },
+      { name: "John Lloyd Ganaban", role: "BSIT 4D" },
+      { name: "Arthur Jhun General", role: "BSIT 4D" }
+    ]
+  };
+
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  document.querySelectorAll("[data-dash]").forEach(a => { a.href = CONFIG.dashboard; });
+  $("#year").textContent = new Date().getFullYear();
+  $("#app-version").textContent = `Version ${CONFIG.version}`;
+  $("#apk-date").textContent = CONFIG.released;
+  $("#apk-name").textContent = CONFIG.apk.split("/").pop();
+  $("#apk-btn").href = CONFIG.apk;
+  document.querySelectorAll('a[href$="ByteQuest_User_Manual.pdf"]').forEach(a => { a.href = CONFIG.manual; });
+  if (CONFIG.apk) {
+    const a = document.createElement("a");
+    a.className = "btn white"; a.href = "#install"; a.textContent = "Get the Android app";
+    $("#learn-acts").prepend(a);
+  }
+  $("#f-meta").innerHTML = [
+    CONFIG.group && `<span>${esc(CONFIG.group)}</span>`,
+    CONFIG.institution && `<span>${esc(CONFIG.institution)}</span>`,
+    CONFIG.contact && `<span>Contact: <a href="mailto:${esc(CONFIG.contact)}">${esc(CONFIG.contact)}</a></span>`,
+  ].filter(Boolean).join("");
+  $("#team").innerHTML = CONFIG.team.map(m => `<li><i>${m.photo ? `<img src="${esc(m.photo)}" alt="">` : esc(m.name.split(" ").map(w => w[0]).slice(0, 2).join(""))}</i><span>${esc(m.name)}<small>${esc(m.role)}</small></span></li>`).join("");
+
+  // menu
+  const nav = $("#nav"), menu = $(".menu");
+  menu.addEventListener("click", () => { const o = nav.dataset.open !== "true"; nav.dataset.open = o; menu.setAttribute("aria-expanded", o); });
+  nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.dataset.open = "false"; menu.setAttribute("aria-expanded", "false"); } });
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll("[data-in]").forEach(el => io.observe(el));
+
+  // hero parts tray: parts get installed one by one
+  const parts = [
+    ["part-cpu.webp", "Processor", "Processor seated, lever closed"],
+    ["part-ram.webp", "Memory", "Memory seated in DIMM_A2 and DIMM_B2"],
+    ["part-fan.webp", "CPU fan", "Cooler mounted, fan cable on CPU_FAN"],
+    ["part-ssd.webp", "SSD", "SSD fitted in the drive bay"],
+    ["part-gpu.webp", "Graphics card", "Graphics card in the PCIe x16 slot"],
+    ["part-rj45.webp", "RJ45", "RJ45 crimped to T568B"]
+  ];
+  const slots = $("#slots");
+  slots.innerHTML = parts.map(([img, label], i) => `<div class="slot" style="--i:${i}"><img src="images/${img}" alt="" width="360" height="300"><span>${label}</span></div>`).join("");
+  const slotEls = [...slots.children], toast = $("#toast"), count = $("#tray-count");
+  let done = 0;
+  function step() {
+    done = done % parts.length + 1;
+    slotEls.forEach((s, i) => s.classList.toggle("done", i < done));
+    toast.textContent = parts[done - 1][2];
+    count.textContent = `${done} of ${parts.length} installed`;
+  }
+  if (reduce) { done = parts.length - 1; step(); } else { step(); step(); step(); setInterval(step, 2600); }
+
+  // competencies
+  const cocs = [
+    { code: "COC 1", img: "coc1.webp", title: "Install and configure computer systems",
+      desc: "Build a working PC from parts, install the operating system and drivers, then test it.",
+      missions: ["Identify Computer Parts and Tools", "Install Internal Components", "Install and Configure a Workstation OS", "Connect and Configure Peripheral Devices", "Install Drivers and Test the System"],
+      visual: { phone: "mission.jpg", alt: "Install Internal Components mission: motherboard close-up with the cooler and memory installed" } },
+    { code: "COC 2", img: "coc2.webp", title: "Set up computer networks",
+      desc: "Make and test network cables, build a topology, configure devices and fix connectivity.",
+      missions: ["Identify Network Devices and Tools", "Create Network Cables", "Construct and Verify a Network Topology", "Configure Network Devices", "Troubleshoot Network Connectivity"],
+      visual: { phone: "cable-lab.jpg", alt: "Create Network Cables mission: an RJ45 connector crimped to T568B" } },
+    { code: "COC 3", img: "coc3.webp", title: "Set up computer servers",
+      desc: "Prepare and install a server, manage users and permissions, and confirm clients can connect.",
+      missions: ["Prepare Server Setup Requirements", "Install and Configure Server OS", "Manage Users, Groups, and Permissions", "Configure and Test Server Services", "Test Client Access and Document Setup"],
+      visual: { obj: "server.webp", alt: "A rack server" } },
+    { code: "COC 4", img: "coc4.webp", title: "Maintain and repair systems and networks",
+      desc: "Diagnose hardware and software faults, replace parts, and write up the repair.",
+      missions: ["Identify System and Network Problems", "Diagnose and Repair Hardware Faults", "Diagnose Hardware and Software Faults", "Replace and Reconfigure a Component", "Apply Repair Action and Create Report"],
+      visual: { phone: "test-readings.jpg", alt: "Replace and Reconfigure a Component mission: post-repair test with measured output" } }
+  ];
+  const tabs = $("#coc-tabs");
+  tabs.innerHTML = cocs.map((c, i) => `<button class="coc" role="tab" id="tab-${i}" aria-controls="coc-panel" aria-selected="false" data-i="${i}"><img src="images/${c.img}" alt="" width="64" height="58"><b>${c.code}</b><span>${c.title}</span></button>`).join("");
+  const tabEls = [...tabs.children];
+  function pick(i, focus) {
+    const c = cocs[i];
+    tabEls.forEach((t, j) => { t.setAttribute("aria-selected", j === i ? "true" : "false"); t.tabIndex = j === i ? 0 : -1; });
+    $("#coc-panel").setAttribute("aria-labelledby", `tab-${i}`);
+    $("#coc-title").textContent = `${c.code}: ${c.title}`;
+    $("#coc-desc").textContent = c.desc;
+    $("#coc-missions").innerHTML = c.missions.map(m => `<li>${m}</li>`).join("");
+    $("#coc-visual").innerHTML = c.visual.phone
+      ? `<img class="phone" src="images/${c.visual.phone}" alt="${c.visual.alt}" loading="lazy">`
+      : `<img class="obj" src="images/${c.visual.obj}" alt="${c.visual.alt}" loading="lazy">`;
+    if (focus) tabEls[i].focus();
+  }
+  tabs.addEventListener("click", e => { const b = e.target.closest(".coc"); if (b) pick(+b.dataset.i); });
+  tabs.addEventListener("keydown", e => {
+    const k = tabEls.indexOf(document.activeElement);
+    if (k < 0) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick((k + 1) % cocs.length, true); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); pick((k + cocs.length - 1) % cocs.length, true); }
+  });
+  pick(0);
+
+  // demo with chapter timeline
+  const video = $("#video"), tl = $("#timeline");
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  let chapters = [], segs = [];
+  function update() {
+    if (!chapters.length) return;
+    const t = video.currentTime;
+    let k = 0;
+    chapters.forEach((c, i) => { if (t >= c.start - 0.05) k = i; });
+    segs.forEach((s, i) => {
+      const c = chapters[i];
+      s.setAttribute("aria-current", i === k ? "true" : "false");
+      s.style.setProperty("--f", Math.min(1, Math.max(0, (t - c.start) / (c.end - c.start))));
+    });
+    $("#ch-num").textContent = `${k + 1}/${chapters.length}`;
+    $("#ch-title").textContent = chapters[k].title;
+    $("#ch-text").textContent = chapters[k].narration;
+  }
+  fetch("resources/chapters.json").then(r => r.json()).then(data => {
+    chapters = data;
+    tl.innerHTML = chapters.map((c, i) => `<button class="seg" type="button" data-i="${i}" style="--len:${(c.end - c.start).toFixed(2)}"><b>${fmt(c.start)}</b><span></span></button>`).join("");
+    segs = [...tl.children];
+    segs.forEach((s, i) => { s.querySelector("span").textContent = chapters[i].title; });
+    tl.addEventListener("click", e => {
+      const b = e.target.closest(".seg"); if (!b) return;
+      video.currentTime = chapters[+b.dataset.i].start;
+      const p = video.play(); if (p) p.catch(() => {});
+      update();
+    });
+    update();
+  }).catch(() => { $("#ch-text").textContent = "Chapters unavailable. The video and its captions still play."; });
+  video.addEventListener("timeupdate", update);
+  video.addEventListener("seeked", update);
+}
+</script>
+</body>
+</html>

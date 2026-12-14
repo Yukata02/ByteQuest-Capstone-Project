@@ -1,0 +1,176 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.670
+This is ByteQuest, a 2D simulation learning platform for Computer Systems Servicing NC II.
+
+00:00:05.720 --> 00:00:16.531
+Everything in this video is the live production system: the web dashboard for administrators and instructors, and the Android app for learners, all connected to one Supabase backend.
+
+00:00:17.930 --> 00:00:18.519
+Part one.
+
+00:00:18.569 --> 00:00:19.796
+The administrator.
+
+00:00:21.200 --> 00:00:23.913
+The administrator signs in to the web dashboard.
+
+00:00:28.440 --> 00:00:34.578
+The overview summarises active learners, instructors, classes and account status across the platform.
+
+00:00:37.340 --> 00:00:40.363
+Here the administrator creates a new learner account.
+
+00:00:40.413 --> 00:00:47.960
+Accounts are real Supabase Auth profiles, and every role or status change is enforced by the database and written to the audit log.
+
+00:00:55.970 --> 00:01:00.912
+Accounts can be searched and opened to manage the role, account status and student ID.
+
+00:01:07.300 --> 00:01:14.239
+The audit log lists every high-impact event, such as account changes, grading and releases, with its actor and time.
+
+00:01:20.030 --> 00:01:26.191
+Administrators also manage audited system settings and review platform analytics, then sign out.
+
+00:01:33.600 --> 00:01:34.220
+Part two.
+
+00:01:34.270 --> 00:01:35.338
+The instructor.
+
+00:01:36.740 --> 00:01:39.639
+The instructor signs in to their own teaching workspace.
+
+00:01:42.110 --> 00:01:47.552
+The overview shows active learners, work awaiting review, and each learner's follow-up status.
+
+00:01:48.550 --> 00:01:54.131
+The instructor creates a new class, CSS NC II Demo Class, with its class code.
+
+00:02:02.320 --> 00:02:07.669
+Inside the class, the instructor searches for the learner by name or email, and enrolls them.
+
+00:02:18.400 --> 00:02:20.435
+Next, a quiz on computer cabling.
+
+00:02:20.485 --> 00:02:24.225
+The instructor previews it exactly as a learner will see it.
+
+00:02:35.230 --> 00:02:42.355
+Every question, including AI drafted ones, must be reviewed and approved by the instructor before the quiz can be published.
+
+00:02:50.000 --> 00:02:54.046
+The instructor selects the demo class, sets a deadline and publishes.
+
+00:02:54.096 --> 00:02:56.183
+On the right is the learner's phone.
+
+00:02:56.233 --> 00:03:00.457
+Within seconds, the new quiz and a notification appear, with no refresh.
+
+00:03:10.500 --> 00:03:11.121
+Part three.
+
+00:03:11.171 --> 00:03:13.074
+The learner, on the Android app.
+
+00:03:14.470 --> 00:03:16.765
+The learner app opens with a short onboarding.
+
+00:03:31.270 --> 00:03:34.390
+The learner signs in with the account the administrator created.
+
+00:03:53.600 --> 00:03:56.286
+The notification centre shows the new quiz.
+
+00:03:56.336 --> 00:03:59.912
+A notification can be marked as read, or as unread again.
+
+00:04:19.600 --> 00:04:22.491
+The learner opens the quiz briefing and starts.
+
+00:04:22.541 --> 00:04:29.875
+Answers save automatically: multiple choice, true or false, identification, a scenario question, and a scenario essay.
+
+00:04:29.925 --> 00:04:32.066
+A timer runs for the whole attempt.
+
+00:04:59.600 --> 00:05:00.676
+The learner submits.
+
+00:05:00.726 --> 00:05:05.124
+Because the quiz has an essay, the result shows awaiting instructor evaluation.
+
+00:05:05.174 --> 00:05:07.038
+Nothing is released automatically.
+
+00:05:20.600 --> 00:05:28.109
+In Practice, the learner starts a timed COC practice session and opens Mission One, Identify Computer Parts and Tools.
+
+00:05:28.159 --> 00:05:35.155
+In phase one, each part is inspected in the 2D workspace, and each inspection reveals a technical observation.
+
+00:05:36.600 --> 00:05:38.598
+Phase two is a technical decision.
+
+00:05:38.648 --> 00:05:46.069
+The learner selects a safe work set, classifies the processor, memory and power supply, and matches each tool to its target.
+
+00:05:46.119 --> 00:05:49.925
+Wrong choices get specific technical feedback, never just wrong.
+
+00:06:11.730 --> 00:06:17.096
+Then the learner records an observation, runs the readiness test and reads the measured output.
+
+00:06:17.146 --> 00:06:21.827
+Confirming submits twenty three evidence events, and the backend verifies the work.
+
+00:06:44.860 --> 00:06:51.555
+Progress, Rewards and Learn update straight away: one mission verified, seventy points, and a first achievement.
+
+00:07:07.530 --> 00:07:11.452
+Back on the dashboard, the instructor opens the Evaluation Center.
+
+00:07:11.502 --> 00:07:16.989
+Quiz essays, technical assessments and homework move through evaluate, finalize and release.
+
+00:07:18.000 --> 00:07:23.024
+The instructor scores the essay against each rubric criterion and writes feedback for the learner.
+
+00:07:37.070 --> 00:07:38.639
+Finalizing locks the scores.
+
+00:07:38.689 --> 00:07:42.745
+Only when the instructor clicks release can the learner see the result.
+
+00:07:42.795 --> 00:07:45.925
+Watch the phone: the notification arrives in real time.
+
+00:08:08.370 --> 00:08:17.968
+The learner opens the notification and sees the released score, thirteen out of fourteen, with feedback on every question, the rubric scores, and the instructor's comments.
+
+00:08:29.370 --> 00:08:30.960
+Finally, the learner logs out.
+
+00:08:31.010 --> 00:08:37.192
+Forgot password sends a recovery link by email, and the app confirms without revealing whether the account exists.
+
+00:09:06.540 --> 00:09:12.922
+Instructors also get live performance analytics, and exportable reports built from the same authoritative data.
+
+00:09:22.370 --> 00:09:23.449
+That is ByteQuest.
+
+00:09:23.499 --> 00:09:26.020
+Administrators govern accounts and audit.
+
+00:09:26.070 --> 00:09:29.156
+Instructors author, publish, evaluate and release.
+
+00:09:29.206 --> 00:09:35.553
+And learners practise in real 2D simulations, with every result coming from the backend, in real time.
+
+00:09:35.603 --> 00:09:36.995
+Thank you for watching.
+

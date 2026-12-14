@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteQuest demonstration</title>
+<meta name="claude:search" content="A video page for ByteQuest, a gamified Computer Systems Servicing NC II training app, with a narrated walkthrough of its 2D missions, instructor dashboard, analytics and learner rewards. Viewers play the video, jump between chapters and read each chapter's narration. Dark navy and blue product showcase, like a landing page's demo section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#071630;--band:#0b2150;--panel:#0d2656;--line:#1f3a72;--ink:#eef3ff;--soft:#b8c4da;--blue:#0b63f6;--sky:#7aacff;--accent:#ff8a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(180deg,var(--band),var(--bg));padding:28px 16px 8px}
+.wrap{max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}
+.brand img{width:40px;height:40px;border-radius:10px;background:#fff}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:28px 0 10px;font-weight:800}
+h1 em{display:block;color:var(--sky)}
+.lede{color:var(--soft);max-width:62ch;margin:0 0 26px}
+main{padding:0 16px 56px}
+video{width:100%;display:block;border-radius:16px;background:#000;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin:18px 0;padding:0;list-style:none}
+.chapters button{width:100%;min-height:52px;text-align:left;font:inherit;font-size:15px;color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.chapters button b{color:var(--sky);font-variant-numeric:tabular-nums;font-weight:600;font-size:13px}
+.chapters button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chapters button[aria-current=true] b{color:#dbe8ff}
+.chapters button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.narr{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px}
+.narr h2{font-size:17px;margin:0 0 6px}
+.narr p{margin:0;color:var(--soft);max-width:75ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;color:var(--soft);font-size:14px}
+.meta a{color:var(--sky)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="logo.png" alt="">ByteQuest</div>
+    <h1>Meet ByteQuest. <em>See it in action.</em></h1>
+    <p class="lede">A narrated walkthrough of the learner app and the instructor dashboard, from hands-on missions to released results. Pick a chapter to jump straight to it.</p>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+      <source src="bytequest-demo.mp4" type="video/mp4">
+      <track kind="captions" src="bytequest-demo.en.vtt" srclang="en" label="English" default>
+      <track kind="chapters" src="bytequest-demo.chapters.vtt" srclang="en">
+      Your browser cannot play this video. Use the link below to open the MP4.
+    </video>
+    <ul class="chapters" id="ch" aria-label="Jump to chapter"></ul>
+    <section class="narr" aria-live="polite">
+      <h2 id="nt">Intro</h2>
+      <p id="np">Loading the narration…</p>
+    </section>
+    <div class="meta">
+      <span id="len">Narrated demonstration · captions on</span>
+      <a href="bytequest-demo.mp4">Open the MP4 file</a>
+      <a href="transcript.md">Full transcript</a>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const v = document.getElementById("v");
+  const list = document.getElementById("ch");
+  const nt = document.getElementById("nt");
+  const np = document.getElementById("np");
+  let chapters = [];
+  let buttons = [];
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+  function current() {
+    let idx = 0;
+    chapters.forEach((c, i) => { if (v.currentTime >= c.start - 0.05) idx = i; });
+    return idx;
+  }
+  function update() {
+    if (!chapters.length) return;
+    const idx = current();
+    buttons.forEach((b, i) => b.setAttribute("aria-current", i === idx ? "true" : "false"));
+    nt.textContent = `${idx + 1}. ${chapters[idx].title}`;
+    np.textContent = chapters[idx].narration;
+  }
+  function build(data) {
+    chapters = data;
+    buttons = chapters.map((c, i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      const t = document.createElement("b");
+      t.textContent = fmt(c.start);
+      b.append(t, document.createTextNode(c.title));
+      b.addEventListener("click", () => {
+        v.currentTime = c.start;
+        const p = v.play();
+        if (p) p.catch(() => {});
+        update();
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+      return b;
+    });
+    const end = chapters[chapters.length - 1].end;
+    document.getElementById("len").textContent = `Narrated demonstration · ${fmt(end)} · ${chapters.length} chapters · captions on`;
+    update();
+  }
+  fetch("chapters.json")
+    .then(r => r.json())
+    .then(build)
+    .catch(() => { np.textContent = "Chapter list unavailable. The video and its captions still play."; });
+  v.addEventListener("timeupdate", update);
+  v.addEventListener("seeked", update);
+}
+</script>
+</body>
+</html>

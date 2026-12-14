@@ -1,0 +1,6 @@
+{
+  "crons": [
+    { "path": "/api/internal/uploads/cleanup", "schedule": "0 18 * * *" },
+    { "path": "/api/internal/notifications/deadline-reminders", "schedule": "0 0 * * *" }
+  ]
+}
